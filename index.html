@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy Birthday Maa ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ffd6a5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 92%;
+    max-width: 420px;
+    background: white;
+    border-radius: 22px;
+    padding: 26px 22px 60px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    animation: fadeUp 0.7s ease;
+    position: relative;
+}
+
+.scrollable {
+    max-height: 80vh;
+    overflow-y: auto;
+    padding-bottom: 80px;
+}
+
+.hidden { display: none; }
+
+@keyframes fadeUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+h1, h2 {
+    color: #e75480;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+button {
+    font-size: 1.05rem;
+    padding: 14px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+#yes {
+    background: #e75480;
+    color: white;
+}
+
+#no {
+    background: #ddd;
+    color: #444;
+}
+
+/* Quiz */
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.options button {
+    background: #e75480;
+    color: white;
+}
+
+/* Footer */
+footer {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    color: #e75480;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    font-size: 16px;
+    animation: floatUp 6s linear;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div class="container" id="questionBox">
+    <h1>Hi Maa ❤️</h1>
+    <p>Are you ready for a small surprise?</p>
+
+    <div class="buttons">
+        <button id="yes">Yes 😊</button>
+        <button id="no">Hmm 🤔</button>
+    </div>
+
+    <footer>With love, always ❤️</footer>
+</div>
+
+<!-- MESSAGE -->
+<div class="container hidden scrollable" id="messageBox">
+    <h2>Happy Birthday Maa 🎂</h2>
+    <p id="typeText"></p>
+    <p id="tapHint" style="opacity:0.6;margin-top:14px;display:none;">
+        Tap anywhere to continue
+    </p>
+    <footer>I love you Maa ❤️</footer>
+</div>
+
+
+<!-- FINAL -->
+<div class="container hidden" id="finalBox">
+    <h2>Thank You Maa ❤️</h2>
+    <p>
+        For every sacrifice, every prayer,  
+        every silent struggle and endless love.  
+        <br><br>
+        I may not say it every day,  
+        but I am who I am because of you.
+        <br><br>
+        Happy Birthday ❤️
+    </p>
+
+    <!-- PLAY BUTTON -->
+    <button id="playSong" style="
+        margin-top: 20px;
+        background: #e75480;
+        color: white;
+        padding: 14px 28px;
+        border-radius: 30px;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+    ">
+        ▶ A Song for you Mumma 🎵
+    </button>
+
+    <!-- AUDIO FILE -->
+    <audio id="birthdaySong" src="songformom.mp3"></audio>
+    <footer>— Your Child</footer>
+</div>
+
+<script>
+/* Typing message */
+const messageLines = [
+    "Today is not just your birthday.",
+    "It’s a reminder of how lucky I am to have you.",
+    "",
+    "Thank you for your endless love,",
+    "your strength, and your sacrifices.",
+    "",
+    "You are my safe place,",
+    "my biggest support,",
+    "and my forever home.",
+    "",
+    "I love you more than words can ever say ❤️",
+    "",
+];
+
+let typingFinished = false;
+
+function startTyping() {
+    const el = document.getElementById("typeText");
+    const hint = document.getElementById("tapHint");
+    el.innerHTML = "";
+    hint.style.display = "none";
+
+    let line = 0, char = 0;
+
+    function type() {
+        if (line < messageLines.length) {
+            if (char < messageLines[line].length) {
+                el.innerHTML += messageLines[line].charAt(char++);
+                setTimeout(type, 70);
+            } else {
+                el.innerHTML += "<br>";
+                char = 0;
+                line++;
+                setTimeout(type, 300);
+            }
+        } else {
+            typingFinished = true;
+            hint.style.display = "block";
+        }
+    }
+    type();
+}
+
+/* Flow */
+document.getElementById("yes").onclick = () => {
+    questionBox.classList.add("hidden");
+    messageBox.classList.remove("hidden");
+    startTyping();
+};
+
+document.getElementById("messageBox").onclick = () => {
+    if (!typingFinished) return;
+    messageBox.classList.add("hidden");
+    finalBox.classList.remove("hidden");
+};
+
+
+
+/* Hearts */
+setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+}, 900);
+
+const playBtn = document.getElementById("playSong");
+const song = document.getElementById("birthdaySong");
+
+playBtn.onclick = () => {
+    if (song.paused) {
+        song.play();
+        playBtn.innerText = "⏸ Pause Song";
+    } else {
+        song.pause();
+        playBtn.innerText = "▶ A Song... For You 🎵";
+    }
+};
+
+</script>
+
+</body>
+</html>
