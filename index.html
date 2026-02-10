@@ -111,7 +111,7 @@ footer {
 .heart {
     position: fixed;
     font-size: 16px;
-    animation: floatUp 6s linear;
+    animation: floatUp 8s linear;
     opacity: 0.6;
     pointer-events: none;
 }
@@ -120,6 +120,27 @@ footer {
     from { transform: translateY(100vh); }
     to { transform: translateY(-10vh); }
 }
+
+/* FINAL SCREEN BACKGROUND IMAGE FIX */
+#finalBox {
+    background: 
+        linear-gradient(
+            rgba(0,0,0,0.5),
+            rgba(0,0,0,0.5)
+        ),
+        url("MAA.jpeg") center/cover no-repeat !important;
+
+    color: white;
+}
+
+/* text readability */
+#finalBox h2,
+#finalBox p,
+#finalBox footer {
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.75);
+}
+
 </style>
 </head>
 
@@ -150,7 +171,7 @@ footer {
 
 
 <!-- FINAL -->
-<div class="container hidden" id="finalBox">
+<div class="container hidden final-bg" id="finalBox">
     <h2>Thank You Maa ❤️</h2>
     <p>
         For every sacrifice, every prayer,  
@@ -161,6 +182,7 @@ footer {
         <br><br>
         Happy Birthday ❤️
     </p>
+
 
     <!-- PLAY BUTTON -->
     <button id="playSong" style="
@@ -177,7 +199,7 @@ footer {
     </button>
 
     <!-- AUDIO FILE -->
-    <audio id="birthdaySong" src="songformom.mp3"></audio>
+    <audio id="birthdaySong" src="songformom.mp3" loop> </audio>
     <footer>— Your Child</footer>
 </div>
 
@@ -232,6 +254,12 @@ document.getElementById("yes").onclick = () => {
     questionBox.classList.add("hidden");
     messageBox.classList.remove("hidden");
     startTyping();
+
+    // start music automatically after user interaction
+    song.volume = 0.8; // gentle volume
+    song.play().catch(() => {
+        console.log("Autoplay blocked until interaction");
+    });
 };
 
 document.getElementById("messageBox").onclick = () => {
